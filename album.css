@@ -1,0 +1,21 @@
+#book{display:block;width:100%;max-width:920px;min-height:0;height:auto;margin:auto;perspective:none;background:none;box-shadow:none;border:0;aspect-ratio:auto;overflow:visible}
+.pg{background:#f8f3eb radial-gradient(#b99a7a22 1px,transparent 1px) 0 0/5px 5px;color:#48352e;overflow:hidden;box-shadow:inset 0 0 28px #78503022;container-type:inline-size}
+.in{height:100%;display:flex;flex-direction:column;padding:6cqw;gap:3cqw}
+.pg h3{font-size:6cqw;margin:0;color:#783e4b}.pg p{margin:0;font:4cqw/1.45 'DM Sans',sans-serif}
+.ph{position:relative;flex:1;min-height:0;margin:2cqw 4cqw;padding:2.5cqw;background:#fff;box-shadow:0 5px 14px #48352e44;display:flex;flex-direction:column}
+.ph img{flex:1;min-height:0;width:100%;object-fit:contain}.ph figcaption{font:6cqw Caveat,cursive;text-align:center}
+.ph:before{content:'';position:absolute;top:-2cqw;left:35%;width:30%;height:5cqw;background:#e7d6c2bb;transform:rotate(-3deg)}
+.v0 .ph{transform:rotate(-1.5deg)}.v1 .ph{transform:rotate(1.5deg)}.v2 .ph{margin:0;order:2}
+.cover{background:#783e4b;color:#f8f3eb;box-shadow:inset 14px 0 18px #0005,inset 0 0 0 3px #d8a7ab66;text-align:center;cursor:pointer}
+.cover h3{color:#f8f3eb;font-size:9cqw}.tap{font:7cqw Caveat,cursive}
+.plain .pg{max-width:420px;min-height:600px;margin:0 auto 16px}
+header,.pager button,.btn,dialog{background:linear-gradient(135deg,#ffffffb0,#ffffff40 45%,#d8a7ab55);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid #ffffffcc;box-shadow:inset 0 1px 1px #fff,inset 0 -6px 12px #b76e7922,0 10px 28px #48352e2b;color:#48352e}
+.pager button,.btn{border-radius:99px;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}.pager button:active,.btn:active{transform:scale(.93)}
+dialog{background-color:#f8f3ebe6;border-radius:28px}
+.glue{position:fixed;z-index:99;width:210px;height:270px;left:calc(50% - 125px);top:25vh;pointer-events:none;animation:glue 2.1s both}
+.glue:before{animation:tape .4s 1.4s both}
+@keyframes glue{0%{transform:translateY(60vh) rotate(18deg) scale(1.3);box-shadow:0 60px 60px #0005}60%{transform:rotate(-4deg)}90%{opacity:1}100%{transform:rotate(-2deg);opacity:0}}
+@keyframes tape{from{opacity:0;scale:2}}
+.envelope .seal{display:inline-block;background:#783e4b;border-radius:50%;padding:8px 11px}.envelope:active .seal{transform:scale(1.5) rotate(25deg);opacity:.3}
+@media(prefers-reduced-motion:reduce){.glue{display:none}}
+.pager button{background:linear-gradient(135deg,#fffffff0,#f3dcd8d0);color:#48352e}.reader .pager button{color:#48352e}

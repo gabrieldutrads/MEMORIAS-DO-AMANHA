@@ -1,0 +1,25 @@
+-- Execute em projeto novo. Cadastre as duas contas no Auth e insira seus UUIDs em members.
+create table public.members (user_id uuid primary key references auth.users(id) on delete cascade);
+alter table public.members enable row level security;
+create function public.is_member() returns boolean language sql stable security definer set search_path = '' as $$ select exists(select 1 from public.members where user_id=auth.uid()) $$;
+revoke all on function public.is_member() from public;
+grant execute on function public.is_member() to authenticated;
+create table public.memories(id uuid primary key, owner_id uuid not null references auth.users(id), path text not null unique, caption text not null default '', date date, created_at timestamptz not null default now());
+create table public.capsules(id uuid primary key, owner_id uuid not null references auth.users(id), title text not null, unlock_at timestamptz not null);
+create table public.capsule_contents(id uuid primary key references public.capsules(id) on delete cascade, body text not null);
+alter table public.memories enable row level security;
+alter table public.capsules enable row level security;
+alter table public.capsule_contents enable row level security;
+create policy memory_read on public.memories for select to authenticated using(public.is_member());
+create policy memory_add on public.memories for insert to authenticated with check(public.is_member() and owner_id=auth.uid() and split_part(path,'/',1)=auth.uid()::text);
+create policy memory_delete on public.memories for delete to authenticated using(public.is_member() and owner_id=auth.uid());
+create policy capsule_read on public.capsules for select to authenticated using(public.is_member());
+create policy content_read on public.capsule_contents for select to authenticated using(public.is_member() and exists(select 1 from public.capsules c where c.id=capsule_contents.id and c.unlock_at<=now()));
+create function public.create_capsule(p_id uuid,p_title text,p_unlock timestamptz,p_body text) returns void language plpgsql security definer set search_path='' as $$ begin if not public.is_member() or p_unlock<=now() or length(p_title) not between 1 and 80 or length(p_body) not between 1 and 10000 then raise exception 'Dados inválidos'; end if; insert into public.capsules values(p_id,auth.uid(),p_title,p_unlock); insert into public.capsule_contents values(p_id,p_body); end; $$;
+revoke all on function public.create_capsule(uuid,text,timestamptz,text) from public;
+grant execute on function public.create_capsule(uuid,text,timestamptz,text) to authenticated;
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('memories','memories',false,10485760,array['image/webp']);
+create policy memory_files_read on storage.objects for select to authenticated using(bucket_id='memories' and public.is_member());
+create policy memory_files_add on storage.objects for insert to authenticated with check(bucket_id='memories' and public.is_member() and (storage.foldername(name))[1]=auth.uid()::text);
+create policy memory_files_delete on storage.objects for delete to authenticated using(bucket_id='memories' and public.is_member() and (storage.foldername(name))[1]=auth.uid()::text);
+create policy memory_update on public.memories for update to authenticated using(public.is_member() and owner_id=auth.uid()) with check(public.is_member() and owner_id=auth.uid() and split_part(path,'/',1)=auth.uid()::text);
